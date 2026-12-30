@@ -14,7 +14,7 @@
   <canvas id="particles"></canvas>
 
   <!-- Главный экран -->
-  <section class="hero">
+  <section class="hero reveal">
     <div class="hero-brand">
       <img src="assets/logo.svg" alt="skeet emblem" class="hero-emblem">
       <img src="assets/head.svg" alt="skeet.cc" class="hero-wordmark">
@@ -43,7 +43,7 @@
   </section>
 
   <!-- How it works -->
-  <section class="steps">
+  <section class="steps reveal">
     <h2 class="section-title">How it works</h2>
     <p class="section-sub">Three steps — and you're already winning.</p>
 
@@ -56,7 +56,7 @@
       <div class="step-card">
         <div class="step-num">02</div>
         <h3>Install</h3>
-        <p>Drop it into your PrismLauncher 1.21.11 Fabric instance.</p>
+        <p>Drop the JAR into your Launcher and into the Mods Folder.</p>
       </div>
       <div class="step-card">
         <div class="step-num">03</div>
@@ -67,46 +67,83 @@
   </section>
 
   <!-- Преимущества -->
-  <section class="features">
+  <section class="features reveal">
     <h2 class="section-title">Why Skeet.cc</h2>
     <p class="section-sub">Power, speed and control — built for anarchy, not for show.</p>
 
     <div class="feature-grid">
       <div class="feature-card">
-        <div class="feature-icon">◆</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
         <h3>Raw Power</h3>
         <p>Hard-hitting modules designed to break fights and outplay anyone.</p>
       </div>
+
       <div class="feature-card">
-        <div class="feature-icon">✦</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>
+          </svg>
+        </div>
         <h3>Fast & Stable</h3>
         <p>Optimized code and smooth gameplay without lag spikes.</p>
       </div>
+
       <div class="feature-card">
-        <div class="feature-icon">▲</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="7"/>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
         <h3>Precise Combat</h3>
         <p>Clean target rendering and responsive controls for anarchy PvP.</p>
       </div>
+
       <div class="feature-card">
-        <div class="feature-icon">◈</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+          </svg>
+        </div>
         <h3>100+ Modules</h3>
         <p>Everything you need — from mining and blocking to full combat kits.</p>
       </div>
+
       <div class="feature-card">
-        <div class="feature-icon">⬢</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.2-2-.7-1 .2-2 1.3-2H17a4 4 0 004-4c0-5-4-10-9-10z"/>
+            <circle cx="7.5" cy="10.5" r="1"/>
+            <circle cx="11" cy="7.5" r="1"/>
+            <circle cx="15" cy="9" r="1"/>
+          </svg>
+        </div>
         <h3>Custom UI</h3>
         <p>Dark glass theme, smooth animations and readable HUD.</p>
       </div>
+
       <div class="feature-card">
-        <div class="feature-icon">◇</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14.5 3.5l6 6-3 3-6-6 3-3z"/>
+            <path d="M11.5 6.5l-8 8V20h5.5l8-8"/>
+          </svg>
+        </div>
         <h3>Easy Setup</h3>
-        <p>Drop the JAR into PrismLauncher and start winning in minutes.</p>
+        <p>Drop the JAR into your Mods Folder and start winning in minutes.</p>
       </div>
     </div>
   </section>
 
-  <!-- Слоган-баннер -->
-  <section class="banner">
+  <!-- Баннер -->
+  <section class="banner reveal">
     <div class="banner-inner">
       <h2>No paywalls. No limits. Just power.</h2>
       <p>Built for anarchy players who want results, not promises.</p>
@@ -114,7 +151,7 @@
   </section>
 
   <!-- Модули -->
-  <section class="modules">
+  <section class="modules reveal">
     <h2 class="section-title">100+ Modules</h2>
     <p class="section-sub">A short look at what Skeet.cc brings to the table.</p>
 
@@ -137,26 +174,23 @@
       <div class="module-card">Auto Mace</div>
       <div class="module-card">AnchorAura</div>
       <div class="module-card">Flight</div>
-      <div class="module-card">Totem</div>
-      <div class="module-card">Pearl</div>
       <div class="module-card">NoFall</div>
       <div class="module-card">Scaffold</div>
       <div class="module-card">AntiTrap</div>
-      <div class="module-card">Cev</div>
     </div>
   </section>
 
   <!-- Слайдер сравнения -->
-  <section class="compare" id="compare">
+  <section class="compare reveal" id="compare">
     <h2 class="compare-title">With and without Skeet.cc</h2>
-    <p class="compare-sub">Drag the slider to see the difference.</p>
+    <p class="compare-sub">Drag the handle to see the difference.</p>
 
     <div class="compare-slider" id="compareSlider">
-      <img src="assets/before.png" alt="without" class="compare-img before">
+      <img src="assets/before.png" alt="without" class="compare-img before" draggable="false">
       <div class="compare-overlay" id="compareOverlay">
-        <img src="assets/after.png" alt="with" class="compare-img after">
+        <img src="assets/after.png" alt="with" class="compare-img after" draggable="false">
       </div>
-      <div class="compare-handle" id="compareHandle">
+      <div class="compare-handle" id="compareHandle" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
         <div class="handle-line"></div>
         <div class="handle-grip">⇔</div>
       </div>
@@ -164,7 +198,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="faq">
+  <section class="faq reveal">
     <h2 class="section-title">FAQ</h2>
 
     <div class="faq-list">
@@ -182,7 +216,7 @@
       </div>
       <div class="faq-item">
         <h3>How do I install it?</h3>
-        <p>Download the JAR, drop it into your PrismLauncher instance, and launch.</p>
+        <p>Download the JAR, put it into your Launcher / Mods Folder, and launch.</p>
       </div>
       <div class="faq-item">
         <h3>Will it lag my PC?</h3>
