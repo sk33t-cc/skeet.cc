@@ -900,3 +900,9 @@ body::after {
     radial-gradient(circle at 20% 80%, rgba(120, 60, 200, 0.08), transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.06), transparent 50%);
 }
+/* fallback: если JS не сработал, контент всё равно показывается */
+.no-js .reveal,
+html:not(.js) .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
