@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>skeet.cc — Your way to win.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/logo-wing.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- Фон -->
+  <div class="bg-glow"></div>
+
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">Your way to win.</h1>
+      <a href="#compare" class="glass-btn">One click away from win</a>
+    </div>
+    <div class="scroll-hint">↓</div>
+  </section>
+
+  <!-- Слайдер сравнения -->
+  <section class="compare" id="compare">
+    <h2 class="compare-title">With and without Skeet.cc</h2>
+
+    <div class="compare-slider" id="compareSlider">
+      <img src="assets/before.png" alt="without" class="compare-img before">
+      <div class="compare-overlay" id="compareOverlay">
+        <img src="assets/after.png" alt="with" class="compare-img after">
+      </div>
+      <div class="compare-handle" id="compareHandle">
+        <div class="handle-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
