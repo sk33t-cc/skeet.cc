@@ -1,10 +1,16 @@
+// ===================== SCROLL TO TOP =====================
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+});
+
 // ===================== PRELOADER =====================
 window.addEventListener('load', () => {
   const preloader = document.getElementById('preloader');
   if (!preloader) return;
-  setTimeout(() => {
-    preloader.classList.add('hide');
-  }, 1200);
+  setTimeout(() => preloader.classList.add('hide'), 1200);
 });
 
 // ===================== CURSOR GLOW =====================
@@ -70,13 +76,13 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// ===================== 3D TILT =====================
+// ===================== 3D TILT (плавный) =====================
 const tiltEls = document.querySelectorAll(
   '.feature-card, .step-card, .module-card, .faq-item, #downloadBtn'
 );
 
-const MAX_TILT = 18;
-const LIFT = 10;
+const MAX_TILT = 14;
+const LIFT = 8;
 
 tiltEls.forEach(el => {
   let targetRx = 0, targetRy = 0;
@@ -85,12 +91,12 @@ tiltEls.forEach(el => {
   let rafId = null;
 
   function loop() {
-    curRx += (targetRx - curRx) * 0.18;
-    curRy += (targetRy - curRy) * 0.18;
+    curRx += (targetRx - curRx) * 0.12;
+    curRy += (targetRy - curRy) * 0.12;
 
     if (hovering) {
       el.style.transform =
-        `perspective(700px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(-${LIFT}px) scale(1.03)`;
+        `perspective(700px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(-${LIFT}px) scale(1.02)`;
     } else {
       el.style.transform =
         `perspective(700px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(0) scale(1)`;
