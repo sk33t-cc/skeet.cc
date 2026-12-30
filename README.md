@@ -102,7 +102,7 @@ Built for raw power, smooth combat and total dominance on **1.21.11 Fabric**.
 
 | Ник | Роль |
 |---|---|
-| **haxucHAAAAAAAAAA** | Dev • Modules • Coding • Design • Site |
+| **MILICIONER_SPAWN** | Dev • Modules • Coding • Design • Site |
 | **UG0G** | Ideas • Site & Client Review |
 | **Applee453** | Ideas • Site & Client Review |
 | **fastol_** | Site & Client Review |
