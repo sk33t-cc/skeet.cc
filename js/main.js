@@ -7,7 +7,7 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 reveals.forEach(el => io.observe(el));
 
-// ===================== CURSOR GLOW (минимальный) =====================
+// ===================== CURSOR GLOW =====================
 const cursorGlow = document.createElement('div');
 cursorGlow.className = 'cursor-glow';
 document.body.appendChild(cursorGlow);
@@ -70,7 +70,7 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// ===================== 3D TILT (lerp, без замирания анимаций) =====================
+// ===================== 3D TILT =====================
 const tiltEls = document.querySelectorAll(
   '.feature-card, .step-card, .module-card, .faq-item, #downloadBtn'
 );
@@ -123,7 +123,7 @@ tiltEls.forEach(el => {
   });
 });
 
-// ===================== АНИМАЦИЯ СТАТОВ =====================
+// ===================== STATS =====================
 const stats = document.querySelectorAll('.hero-stats .stat span');
 stats.forEach(span => {
   const raw = span.textContent.trim();
@@ -208,12 +208,12 @@ window.addEventListener('touchend', () => {
   handle.classList.remove('dragging');
 });
 
-// ===================== DOWNLOAD BUTTON =====================
+// ===================== DOWNLOAD =====================
 document.getElementById('downloadBtn').addEventListener('click', () => {
   alert('Download will be available soon.');
 });
 
-// ===================== COSMIC PARTICLES =====================
+// ===================== PARTICLES =====================
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
 const STAR_COUNT = 90;
