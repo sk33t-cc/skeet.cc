@@ -743,3 +743,101 @@ body::after {
 .reveal {
   transition-delay: 0ms;
 }
+/* ===== КОСМОС И ЭФФЕКТЫ ===== */
+
+/* Глоу за курсором — уменьшен */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,132,252,0.16), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.08s linear;
+  mix-blend-mode: screen;
+}
+
+/* Прогресс скролла */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #C084FC, #F472B6);
+  box-shadow: 0 0 12px rgba(192,132,252,0.8);
+  z-index: 999;
+}
+
+/* Искры при клике */
+.click-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F472B6;
+  pointer-events: none;
+  z-index: 999;
+  animation: sparkOut 0.6s ease-out forwards;
+}
+
+@keyframes sparkOut {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+
+/* Карточки — will-change и плавность */
+.feature-card, .step-card, .module-card, .faq-item {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Лого и wordmark — плавают в пространстве */
+.hero-brand {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+}
+
+.hero-emblem,
+.hero-wordmark {
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+/* Виньетка (глубина космоса) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 35%, transparent 50%, rgba(0,0,0,0.55) 100%),
+    radial-gradient(circle at 20% 80%, rgba(120, 60, 200, 0.08), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.06), transparent 50%);
+}
+
+/* Лёгкое покачивание баннера */
+.banner-inner {
+  animation: bannerPulse 5s ease-in-out infinite, bannerSway 9s ease-in-out infinite;
+}
+
+@keyframes bannerSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(0.4deg); }
+}
+
+/* Кнопка — плавный наклон */
+.glass-btn {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
