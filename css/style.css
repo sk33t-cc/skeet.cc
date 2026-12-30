@@ -661,3 +661,85 @@ body {
   color: #9CA3AF;
   line-height: 1.55;
 }
+/* ===== Эффекты ===== */
+
+/* Свечение за курсором */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  margin: -200px 0 0 -200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,132,252,0.18), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.08s linear;
+  mix-blend-mode: screen;
+}
+
+/* Прогресс скролла */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #C084FC, #F472B6);
+  box-shadow: 0 0 12px rgba(192,132,252,0.8);
+  z-index: 999;
+}
+
+/* Искры при клике */
+.click-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F472B6;
+  pointer-events: none;
+  z-index: 999;
+  animation: sparkOut 0.6s ease-out forwards;
+}
+
+@keyframes sparkOut {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+  }
+}
+
+/* Плавные карточки при наведении (уже есть, но добавим лёгкую тень) */
+.feature-card, .step-card {
+  will-change: transform;
+}
+
+/* Небольшая виньетка по краям */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 40%, transparent 55%, rgba(0,0,0,0.45) 100%);
+}
+
+/* Лёгкое покачивание баннера */
+.banner-inner {
+  animation: bannerPulse 5s ease-in-out infinite, bannerSway 9s ease-in-out infinite;
+}
+
+@keyframes bannerSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(0.4deg); }
+}
+
+/* Мягкое появление секций с задержкой */
+.reveal {
+  transition-delay: 0ms;
+}
