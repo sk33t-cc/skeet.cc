@@ -19,7 +19,6 @@ body {
   line-height: 1.6;
 }
 
-/* ===== Фоновые свечения ===== */
 .bg-glow {
   position: fixed;
   border-radius: 50%;
@@ -60,7 +59,6 @@ body {
   pointer-events: none;
 }
 
-/* ===== Появление секций ===== */
 .reveal {
   opacity: 0;
   transform: translateY(40px);
@@ -72,7 +70,7 @@ body {
   transform: translateY(0);
 }
 
-/* ===== Hero ===== */
+/* Hero */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -159,7 +157,7 @@ body {
   margin: 0 auto;
 }
 
-/* ===== Кнопка ===== */
+/* Кнопка */
 .glass-btn {
   position: relative;
   display: inline-flex;
@@ -253,7 +251,7 @@ body {
     0 12px 36px rgba(0,0,0,0.5);
 }
 
-/* ===== Статы ===== */
+/* Статы */
 .hero-stats {
   display: flex;
   gap: 40px;
@@ -304,7 +302,6 @@ body {
   50% { transform: translate(-50%, 8px); }
 }
 
-/* ===== Заголовки секций ===== */
 .section-title {
   font-size: clamp(40px, 6vw, 72px);
   font-weight: 800;
@@ -322,7 +319,7 @@ body {
   margin: -20px auto 0;
 }
 
-/* ===== Steps ===== */
+/* Steps */
 .steps {
   padding: 120px 20px;
   display: flex;
@@ -375,7 +372,7 @@ body {
   color: #9CA3AF;
 }
 
-/* ===== Features ===== */
+/* Features */
 .features {
   padding: 120px 20px;
   display: flex;
@@ -449,7 +446,7 @@ body {
   line-height: 1.55;
 }
 
-/* ===== Banner ===== */
+/* Banner */
 .banner {
   padding: 100px 20px;
   display: flex;
@@ -493,7 +490,7 @@ body {
   color: #D1D5DB;
 }
 
-/* ===== Modules ===== */
+/* Modules */
 .modules {
   padding: 120px 20px;
   display: flex;
@@ -530,7 +527,7 @@ body {
   box-shadow: 0 8px 24px rgba(192,132,252,0.25);
 }
 
-/* ===== Compare ===== */
+/* Compare */
 .compare {
   min-height: 100vh;
   display: flex;
@@ -618,132 +615,4 @@ body {
 }
 
 .handle-grip {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: rgba(14,14,18,0.9);
-  border: 2px solid rgba(192,132,252,0.9);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  box-shadow: 0 0 24px rgba(192,132,252,0.7);
-  pointer-events: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.handle-grip svg {
-  width: 24px;
-  height: 24px;
-  display: block;
-}
-
-.compare-handle:hover .handle-grip,
-.compare-handle.dragging .handle-grip {
-  transform: translate(-50%, -50%) scale(1.12);
-  box-shadow: 0 0 36px rgba(192,132,252,0.95);
-}
-
-/* ===== FAQ ===== */
-.faq {
-  padding: 120px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 48px;
-}
-
-.faq-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  max-width: 1100px;
-  width: 100%;
-}
-
-.faq-item {
-  padding: 28px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  backdrop-filter: blur(10px);
-  will-change: transform;
-  transform-style: preserve-3d;
-  transition: border-color 0.25s ease;
-}
-
-.faq-item:hover {
-  border-color: rgba(192,132,252,0.4);
-}
-
-.faq-item h3 {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 10px;
-  color: #F3F4F6;
-}
-
-.faq-item p {
-  font-size: 18px;
-  color: #9CA3AF;
-  line-height: 1.55;
-}
-
-/* ===== Космос и эффекты ===== */
-.cursor-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 90px;
-  height: 90px;
-  margin: -45px 0 0 -45px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(192,132,252,0.12), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-  mix-blend-mode: screen;
-  transition: transform 0.05s linear;
-}
-
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0;
-  background: linear-gradient(90deg, #C084FC, #F472B6);
-  box-shadow: 0 0 12px rgba(192,132,252,0.8);
-  z-index: 999;
-}
-
-.click-spark {
-  position: fixed;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #F472B6;
-  pointer-events: none;
-  z-index: 999;
-  animation: sparkOut 0.55s ease-out forwards;
-}
-
-@keyframes sparkOut {
-  0% { opacity: 1; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background:
-    radial-gradient(circle at 50% 35%, transparent 50%, rgba(0,0,0,0.55) 100%),
-    radial-gradient(circle at 20% 80%, rgba(120, 60, 200, 0.08), transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.06), transparent 50%);
-}
+ 
