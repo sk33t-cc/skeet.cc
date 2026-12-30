@@ -1,15 +1,11 @@
-// ===================== REVEAL =====================
-const reveals = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    }
-  }, { threshold: 0.12 });
-  reveals.forEach(el => io.observe(el));
-} else {
-  reveals.forEach(el => el.classList.add('visible'));
-}
+// ===================== PRELOADER =====================
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) return;
+  setTimeout(() => {
+    preloader.classList.add('hide');
+  }, 1200);
+});
 
 // ===================== CURSOR GLOW =====================
 const cursorGlow = document.createElement('div');
