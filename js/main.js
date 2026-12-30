@@ -7,25 +7,25 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 reveals.forEach(el => io.observe(el));
 
-// ===================== CURSOR GLOW (маленький) =====================
+// ===================== CURSOR GLOW (минимальный) =====================
 const cursorGlow = document.createElement('div');
 cursorGlow.className = 'cursor-glow';
 document.body.appendChild(cursorGlow);
 
 let mouseX = innerWidth / 2;
 let mouseY = innerHeight / 2;
-let rafPending = false;
+let glowRaf = false;
 
 function updateCursorGlow() {
   cursorGlow.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-  rafPending = false;
+  glowRaf = false;
 }
 
 window.addEventListener('mousemove', (e) => {
   mouseX = e.clientX;
   mouseY = e.clientY;
-  if (!rafPending) {
-    rafPending = true;
+  if (!glowRaf) {
+    glowRaf = true;
     requestAnimationFrame(updateCursorGlow);
   }
 }, { passive: true });
@@ -33,20 +33,20 @@ window.addEventListener('mousemove', (e) => {
 // ===================== PARALLAX GLOWS =====================
 const glow1 = document.querySelector('.bg-glow-1');
 const glow2 = document.querySelector('.bg-glow-2');
-let glowRaf = false;
+let pRaf = false;
 let gx = 0, gy = 0;
 
 function updateGlows() {
   if (glow1) glow1.style.transform = `translate3d(${gx}px, ${gy}px, 0) scale(1.05)`;
   if (glow2) glow2.style.transform = `translate3d(${-gx}px, ${-gy}px, 0) scale(1.05)`;
-  glowRaf = false;
+  pRaf = false;
 }
 
 window.addEventListener('mousemove', (e) => {
   gx = (e.clientX / innerWidth - 0.5) * 30;
   gy = (e.clientY / innerHeight - 0.5) * 30;
-  if (!glowRaf) {
-    glowRaf = true;
+  if (!pRaf) {
+    pRaf = true;
     requestAnimationFrame(updateGlows);
   }
 }, { passive: true });
@@ -70,7 +70,7 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// ===================== 3D TILT (карточки, модули, FAQ, кнопка) =====================
+// ===================== 3D TILT (lerp, без замирания анимаций) =====================
 const tiltEls = document.querySelectorAll(
   '.feature-card, .step-card, .module-card, .faq-item, #downloadBtn'
 );
@@ -79,56 +79,49 @@ const MAX_TILT = 18;
 const LIFT = 10;
 
 tiltEls.forEach(el => {
-  let raf = null;
+  let targetRx = 0, targetRy = 0;
+  let curRx = 0, curRy = 0;
+  let hovering = false;
+  let rafId = null;
+
+  function loop() {
+    curRx += (targetRx - curRx) * 0.18;
+    curRy += (targetRy - curRy) * 0.18;
+
+    if (hovering) {
+      el.style.transform =
+        `perspective(700px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(-${LIFT}px) scale(1.03)`;
+    } else {
+      el.style.transform =
+        `perspective(700px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(0) scale(1)`;
+      if (Math.abs(curRx) < 0.05 && Math.abs(curRy) < 0.05) {
+        el.style.transform = '';
+        rafId = null;
+        return;
+      }
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  el.addEventListener('mouseenter', () => {
+    hovering = true;
+    if (!rafId) rafId = requestAnimationFrame(loop);
+  });
 
   el.addEventListener('mousemove', (e) => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      const rx = py * -MAX_TILT;
-      const ry = px * MAX_TILT;
-      el.style.transform =
-        `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-${LIFT}px) scale(1.03)`;
-      raf = null;
-    });
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    targetRx = py * -MAX_TILT;
+    targetRy = px * MAX_TILT;
   }, { passive: true });
 
   el.addEventListener('mouseleave', () => {
-    el.style.transform = '';
+    hovering = false;
+    targetRx = 0;
+    targetRy = 0;
   });
 });
-
-// ===================== РАЗЛЁТ ПРИ НАВЕДЕНИИ (соседние карточки чуть отходят) =====================
-const grids = document.querySelectorAll('.feature-grid, .step-grid, .module-grid, .faq-list');
-
-grids.forEach(grid => {
-  const items = [...grid.children];
-  grid.addEventListener('mouseover', (e) => {
-    const hovered = e.target.closest('.feature-card, .step-card, .module-card, .faq-item');
-    if (!hovered) return;
-    items.forEach(item => {
-      if (item === hovered) return;
-      const hr = hovered.getBoundingClientRect();
-      const ir = item.getBoundingClientRect();
-      const dx = (ir.left + ir.width / 2) - (hr.left + hr.width / 2);
-      const dy = (ir.top + ir.height / 2) - (hr.top + hr.height / 2);
-      const len = Math.hypot(dx, dy) || 1;
-      const push = 10;
-      item.style.transform = `translate(${(dx / len) * push}px, ${(dy / len) * push}px)`;
-    });
-  });
-
-  grid.addEventListener('mouseleave', () => {
-    items.forEach(item => {
-      item.style.transform = '';
-    });
-  });
-});
-
-// ===================== FLOATING LOGO (без курсора) =====================
-// Логотип и wordmark плавают сами по себе — CSS-анимации, JS не нужен.
 
 // ===================== АНИМАЦИЯ СТАТОВ =====================
 const stats = document.querySelectorAll('.hero-stats .stat span');
@@ -223,7 +216,7 @@ document.getElementById('downloadBtn').addEventListener('click', () => {
 // ===================== COSMIC PARTICLES =====================
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
-const STAR_COUNT = 90; // уменьшено для оптимизации
+const STAR_COUNT = 90;
 let stars = [];
 
 function resizeCanvas() {
@@ -253,7 +246,6 @@ function animateStars() {
     s.twinkle += 0.02;
     const tw = 0.6 + Math.sin(s.twinkle) * 0.4;
 
-    // лёгкое притяжение к курсору
     const dx = mouseX - s.x;
     const dy = mouseY - s.y;
     const dist = Math.hypot(dx, dy);
