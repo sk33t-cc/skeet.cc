@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>skeet.cc — Your only way to win.</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="assets/logo-wing.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -15,15 +15,16 @@
 
   <!-- Главный экран -->
   <section class="hero">
-    <div class="hero-logo">
-      <img src="assets/logo-wing.svg" alt="skeet.cc" />
+    <div class="hero-brand">
+      <img src="logo.svg" alt="skeet emblem" class="hero-emblem">
+      <img src="head.svg" alt="skeet.cc" class="hero-wordmark">
     </div>
 
     <div class="hero-inner">
       <h1 class="hero-title">Your only way to win.</h1>
       <p class="hero-sub">
-        Private Minecraft client built for clean visuals, stable modules and zero compromises.
-        Everything you need — one click away.
+        Free Minecraft client for anarchy servers like 2k2f.ru.
+        Clean visuals, stable modules and zero compromises — one click away.
       </p>
 
       <button class="glass-btn" id="downloadBtn">
@@ -33,8 +34,8 @@
 
       <div class="hero-stats">
         <div class="stat"><span>20+</span> modules</div>
-        <div class="stat"><span>100%</span> undetected</div>
-        <div class="stat"><span>24/7</span> updates</div>
+        <div class="stat"><span>100%</span> free</div>
+        <div class="stat"><span>2k2f.ru</span> ready</div>
       </div>
     </div>
 
@@ -45,6 +46,7 @@
   <section class="features">
     <h2 class="section-title">Why Skeet.cc</h2>
     <p class="section-sub">Built by players, for players — no bloat, no lag, no compromises.</p>
+
     <div class="feature-grid">
       <div class="feature-card">
         <div class="feature-icon">⚡</div>
@@ -83,6 +85,7 @@
   <section class="modules">
     <h2 class="section-title">Modules</h2>
     <p class="section-sub">A short look at what Skeet.cc brings to the table.</p>
+
     <div class="module-grid">
       <div class="module-card">Blocker</div>
       <div class="module-card">SpeedMine</div>
@@ -105,9 +108,9 @@
     <p class="compare-sub">Drag the slider to see the difference.</p>
 
     <div class="compare-slider" id="compareSlider">
-      <img src="assets/before.png" alt="without" class="compare-img before">
+      <img src="before.png" alt="without" class="compare-img before">
       <div class="compare-overlay" id="compareOverlay">
-        <img src="assets/after.png" alt="with" class="compare-img after">
+        <img src="after.png" alt="with" class="compare-img after">
       </div>
       <div class="compare-handle" id="compareHandle">
         <div class="handle-line"></div>
@@ -119,10 +122,15 @@
   <!-- FAQ -->
   <section class="faq">
     <h2 class="section-title">FAQ</h2>
+
     <div class="faq-list">
       <div class="faq-item">
         <h3>Is Skeet.cc free?</h3>
-        <p>No, but it's worth every cent — private builds and regular updates.</p>
+        <p>Yes — Skeet.cc is completely free. No paywalls, no hidden fees.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What servers is it for?</h3>
+        <p>Built primarily for anarchy servers like 2k2f.ru, but works anywhere.</p>
       </div>
       <div class="faq-item">
         <h3>How do I install it?</h3>
@@ -130,15 +138,11 @@
       </div>
       <div class="faq-item">
         <h3>Will I get banned?</h3>
-        <p>We constantly update bypasses, but use at your own risk.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What versions are supported?</h3>
-        <p>Current build targets Minecraft 1.20.1+ with Java 21.</p>
+        <p>We update bypasses regularly, but use at your own risk.</p>
       </div>
     </div>
   </section>
 
-  <script src="js/main.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
