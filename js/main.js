@@ -1,9 +1,12 @@
-// ===================== SCROLL TO TOP =====================
+// ===================== SCROLL TO TOP ON RELOAD =====================
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 window.addEventListener('load', () => {
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+});
+window.addEventListener('pageshow', () => {
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 });
 
 // ===================== PRELOADER =====================
@@ -76,13 +79,13 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// ===================== 3D TILT (плавный) =====================
+// ===================== 3D TILT =====================
 const tiltEls = document.querySelectorAll(
-  '.feature-card, .step-card, .module-card, .faq-item, #downloadBtn'
+  '.feature-card, .step-card, .module-card, .faq-item, .glass-btn'
 );
 
-const MAX_TILT = 14;
-const LIFT = 8;
+const MAX_TILT = 12;
+const LIFT = 6;
 
 tiltEls.forEach(el => {
   let targetRx = 0, targetRy = 0;
@@ -91,15 +94,15 @@ tiltEls.forEach(el => {
   let rafId = null;
 
   function loop() {
-    curRx += (targetRx - curRx) * 0.12;
-    curRy += (targetRy - curRy) * 0.12;
+    curRx += (targetRx - curRx) * 0.08;
+    curRy += (targetRy - curRy) * 0.08;
 
     if (hovering) {
       el.style.transform =
-        `perspective(700px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(-${LIFT}px) scale(1.02)`;
+        `perspective(800px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(-${LIFT}px) scale(1.015)`;
     } else {
       el.style.transform =
-        `perspective(700px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(0) scale(1)`;
+        `perspective(800px) rotateX(${curRx}deg) rotateY(${curRy}deg) translateY(0) scale(1)`;
       if (Math.abs(curRx) < 0.05 && Math.abs(curRy) < 0.05) {
         el.style.transform = '';
         rafId = null;
@@ -212,11 +215,6 @@ window.addEventListener('touchmove', (e) => {
 window.addEventListener('touchend', () => {
   dragging = false;
   handle.classList.remove('dragging');
-});
-
-// ===================== DOWNLOAD =====================
-document.getElementById('downloadBtn').addEventListener('click', () => {
-  alert('Download will be available soon.');
 });
 
 // ===================== COPY DISCORD =====================
