@@ -16,7 +16,6 @@ body {
   position: relative;
 }
 
-/* Фоновые свечения */
 .bg-glow {
   position: fixed;
   border-radius: 50%;
@@ -57,7 +56,6 @@ body {
   pointer-events: none;
 }
 
-/* Главный экран */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -126,7 +124,6 @@ body {
   max-width: 640px;
 }
 
-/* Кнопка жидкого стекла */
 .glass-btn {
   position: relative;
   display: inline-flex;
@@ -198,7 +195,6 @@ body {
   box-shadow: 0 8px 24px rgba(192,132,252,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
 }
 
-/* Статистика */
 .hero-stats {
   display: flex;
   gap: 28px;
@@ -223,7 +219,6 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Стрелка вниз */
 .scroll-hint {
   position: absolute;
   bottom: 30px;
@@ -237,7 +232,6 @@ body {
   50% { transform: translateY(8px); }
 }
 
-/* Общие заголовки секций */
 .section-title {
   font-size: clamp(32px, 5vw, 56px);
   font-weight: 800;
@@ -254,7 +248,6 @@ body {
   text-align: center;
 }
 
-/* Преимущества */
 .features {
   padding: 100px 20px;
   display: flex;
@@ -307,7 +300,6 @@ body {
   line-height: 1.5;
 }
 
-/* Модули */
 .modules {
   padding: 100px 20px;
   display: flex;
@@ -343,7 +335,6 @@ body {
   box-shadow: 0 8px 24px rgba(192,132,252,0.25);
 }
 
-/* Слайдер сравнения */
 .compare {
   min-height: 100vh;
   display: flex;
@@ -439,7 +430,6 @@ body {
   pointer-events: none;
 }
 
-/* FAQ */
 .faq {
   padding: 100px 20px;
   display: flex;
