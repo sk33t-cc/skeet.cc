@@ -1,15 +1,13 @@
-// Reveal on scroll
+// ===== Reveal on scroll =====
 const reveals = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+    if (entry.isIntersecting) entry.target.classList.add('visible');
   });
 }, { threshold: 0.12 });
 reveals.forEach(el => io.observe(el));
 
-// Параллакс свечений
+// ===== Параллакс свечений =====
 const glow1 = document.querySelector('.bg-glow-1');
 const glow2 = document.querySelector('.bg-glow-2');
 window.addEventListener('mousemove', (e) => {
@@ -19,7 +17,79 @@ window.addEventListener('mousemove', (e) => {
   if (glow2) glow2.style.transform = `translate(${-x}px, ${-y}px) scale(1.05)`;
 });
 
-// Слайдер
+// ===== Свечение за курсором =====
+const cursorGlow = document.createElement('div');
+cursorGlow.className = 'cursor-glow';
+document.body.appendChild(cursorGlow);
+window.addEventListener('mousemove', (e) => {
+  cursorGlow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+});
+
+// ===== Прогресс скролла =====
+const progressBar = document.createElement('div');
+progressBar.className = 'scroll-progress';
+document.body.appendChild(progressBar);
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  progressBar.style.width = (scrolled * 100) + '%';
+});
+
+// ===== Поочерёдное появление карточек =====
+document.querySelectorAll('.step-card, .feature-card, .module-card, .faq-item').forEach((el, i) => {
+  el.style.transitionDelay = (i % 6) * 60 + 'ms';
+});
+
+// ===== 3D-наклон карточек =====
+document.querySelectorAll('.feature-card, .step-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ===== Анимация цифр в статах =====
+const stats = document.querySelectorAll('.hero-stats .stat span');
+stats.forEach(span => {
+  const raw = span.textContent.trim();
+  const match = raw.match(/^(\d+)(.*)$/);
+  if (!match) return;
+  const target = parseInt(match[1], 10);
+  const suffix = match[2];
+  let current = 0;
+  const step = Math.max(1, Math.ceil(target / 40));
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    span.textContent = current + suffix;
+  }, 25);
+});
+
+// ===== Искры при клике =====
+window.addEventListener('click', (e) => {
+  for (let i = 0; i < 8; i++) {
+    const spark = document.createElement('span');
+    spark.className = 'click-spark';
+    spark.style.left = e.clientX + 'px';
+    spark.style.top = e.clientY + 'px';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 40;
+    spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 600);
+  }
+});
+
+// ===== Слайдер =====
 const slider = document.getElementById('compareSlider');
 const overlay = document.getElementById('compareOverlay');
 const handle = document.getElementById('compareHandle');
@@ -35,11 +105,9 @@ function setPosition(percent) {
 function moveByClientX(clientX) {
   const rect = slider.getBoundingClientRect();
   const x = clientX - rect.left;
-  const percent = (x / rect.width) * 100;
-  setPosition(percent);
+  setPosition((x / rect.width) * 100);
 }
 
-// Только ручка запускает перетаскивание
 handle.addEventListener('mousedown', (e) => {
   e.preventDefault();
   dragging = true;
@@ -48,8 +116,7 @@ handle.addEventListener('mousedown', (e) => {
 });
 
 window.addEventListener('mousemove', (e) => {
-  if (!dragging) return;
-  moveByClientX(e.clientX);
+  if (dragging) moveByClientX(e.clientX);
 });
 
 window.addEventListener('mouseup', () => {
@@ -58,15 +125,13 @@ window.addEventListener('mouseup', () => {
   document.body.style.cursor = '';
 });
 
-// Touch
-handle.addEventListener('touchstart', (e) => {
+handle.addEventListener('touchstart', () => {
   dragging = true;
   handle.classList.add('dragging');
 }, { passive: true });
 
 window.addEventListener('touchmove', (e) => {
-  if (!dragging) return;
-  moveByClientX(e.touches[0].clientX);
+  if (dragging) moveByClientX(e.touches[0].clientX);
 }, { passive: true });
 
 window.addEventListener('touchend', () => {
@@ -74,12 +139,12 @@ window.addEventListener('touchend', () => {
   handle.classList.remove('dragging');
 });
 
-// Кнопка скачивания (заглушка)
+// ===== Кнопка =====
 document.getElementById('downloadBtn').addEventListener('click', () => {
   alert('Download will be available soon.');
 });
 
-// Частицы
+// ===== Частицы =====
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
 let particles = [];
