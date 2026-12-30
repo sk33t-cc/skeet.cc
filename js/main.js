@@ -17,7 +17,7 @@ window.addEventListener('mousemove', (e) => {
   if (glow2) glow2.style.transform = `translate(${-x}px, ${-y}px) scale(1.05)`;
 });
 
-// ===== Свечение за курсором =====
+// ===== Уменьшенный глоу за курсором =====
 const cursorGlow = document.createElement('div');
 cursorGlow.className = 'cursor-glow';
 document.body.appendChild(cursorGlow);
@@ -40,17 +40,43 @@ document.querySelectorAll('.step-card, .feature-card, .module-card, .faq-item').
   el.style.transitionDelay = (i % 6) * 60 + 'ms';
 });
 
-// ===== 3D-наклон карточек =====
-document.querySelectorAll('.feature-card, .step-card').forEach(card => {
+// ===== Сильный 3D-наклон карточек и кнопок =====
+document.querySelectorAll('.feature-card, .step-card, .module-card, .faq-item').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const r = card.getBoundingClientRect();
-    const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
-    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -14;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
+    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px) scale(1.02)`;
   });
   card.addEventListener('mouseleave', () => {
     card.style.transform = '';
   });
+});
+
+// ===== 3D-наклон кнопки =====
+const glassBtn = document.getElementById('downloadBtn');
+if (glassBtn) {
+  glassBtn.addEventListener('mousemove', (e) => {
+    const r = glassBtn.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -16;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 16;
+    glassBtn.style.transform = `perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px) scale(1.03)`;
+  });
+  glassBtn.addEventListener('mouseleave', () => {
+    glassBtn.style.transform = '';
+  });
+}
+
+// ===== Плавающие лого и wordmark в "космосе" =====
+const brand = document.querySelector('.hero-brand');
+const emblem = document.querySelector('.hero-emblem');
+const wordmark = document.querySelector('.hero-wordmark');
+window.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 2;
+  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  if (brand) brand.style.transform = `perspective(1000px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg)`;
+  if (emblem) emblem.style.transform = `translate3d(${x * 10}px, ${y * 8}px, 0) rotate(${x * 4}deg)`;
+  if (wordmark) wordmark.style.transform = `translate3d(${-x * 12}px, ${-y * 6}px, 0) rotateY(${-x * 6}deg)`;
 });
 
 // ===== Анимация цифр в статах =====
@@ -144,10 +170,10 @@ document.getElementById('downloadBtn').addEventListener('click', () => {
   alert('Download will be available soon.');
 });
 
-// ===== Частицы =====
+// ===== Космические частицы + звёздный шлейф =====
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
-let particles = [];
+let stars = [];
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -156,31 +182,68 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
-for (let i = 0; i < 70; i++) {
-  particles.push({
+for (let i = 0; i < 160; i++) {
+  stars.push({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
-    r: Math.random() * 2 + 0.5,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: (Math.random() - 0.5) * 0.35,
-    alpha: Math.random() * 0.5 + 0.2
+    z: Math.random() * 0.8 + 0.2,
+    r: Math.random() * 1.6 + 0.3,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: (Math.random() - 0.5) * 0.25,
+    alpha: Math.random() * 0.6 + 0.2,
+    twinkle: Math.random() * Math.PI * 2
   });
 }
 
-function animate() {
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+window.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateStars() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => {
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.x < 0) p.x = canvas.width;
-    if (p.x > canvas.width) p.x = 0;
-    if (p.y < 0) p.y = canvas.height;
-    if (p.y > canvas.height) p.y = 0;
+
+  // туманность
+  const g = ctx.createRadialGradient(
+    canvas.width * 0.5, canvas.height * 0.35, 0,
+    canvas.width * 0.5, canvas.height * 0.35, Math.max(canvas.width, canvas.height) * 0.7
+  );
+  g.addColorStop(0, 'rgba(120, 60, 200, 0.10)');
+  g.addColorStop(0.5, 'rgba(180, 60, 140, 0.05)');
+  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // звёзды
+  stars.forEach(s => {
+    s.twinkle += 0.02;
+    const tw = 0.6 + Math.sin(s.twinkle) * 0.4;
+
+    // лёгкое притяжение к курсору
+    const dx = mouseX - s.x;
+    const dy = mouseY - s.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 220) {
+      s.x += (dx / dist) * 0.15 * (1 - dist / 220);
+      s.y += (dy / dist) * 0.15 * (1 - dist / 220);
+    }
+
+    s.x += s.vx * s.z;
+    s.y += s.vy * s.z;
+
+    if (s.x < 0) s.x = canvas.width;
+    if (s.x > canvas.width) s.x = 0;
+    if (s.y < 0) s.y = canvas.height;
+    if (s.y > canvas.height) s.y = 0;
+
     ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(192,132,252,${p.alpha})`;
+    ctx.arc(s.x, s.y, s.r * s.z, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(210, 180, 255, ${s.alpha * tw})`;
     ctx.fill();
   });
-  requestAnimationFrame(animate);
+
+  requestAnimationFrame(animateStars);
 }
-animate();
+animateStars();
