@@ -3,27 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>skeet.cc — Your way to win.</title>
+  <title>skeet.cc — Your only way to win.</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/logo-wing.svg" type="image/svg+xml">
 </head>
 <body>
 
-  <!-- Фон -->
-  <div class="bg-glow"></div>
+  <!-- Фоновые свечения -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <canvas id="particles"></canvas>
 
   <!-- Главный экран -->
   <section class="hero">
-    <div class="hero-inner">
-      <h1 class="hero-title">Your way to win.</h1>
-      <a href="#compare" class="glass-btn">One click away from win</a>
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>skeet.cc — private client</span>
     </div>
+
+    <div class="hero-inner">
+      <h1 class="hero-title">Your only way to win.</h1>
+      <p class="hero-sub">Clean visuals, stable modules, zero compromises.</p>
+
+      <!-- Кнопка НЕ якорь, ведёт на скачивание (пока заглушка) -->
+      <button class="glass-btn" id="downloadBtn">
+        <span class="btn-glow"></span>
+        <span class="btn-text">One click away from win.</span>
+      </button>
+    </div>
+
     <div class="scroll-hint">↓</div>
+  </section>
+
+  <!-- Преимущества -->
+  <section class="features">
+    <h2 class="section-title">Why Skeet.cc</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast & Stable</h3>
+        <p>Optimized modules and smooth gameplay without lag spikes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Precise Visuals</h3>
+        <p>Clean ESP, target rendering and minimal distractions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Undetected</h3>
+        <p>Regular updates and bypasses to keep you safe.</p>
+      </div>
+    </div>
   </section>
 
   <!-- Слайдер сравнения -->
   <section class="compare" id="compare">
     <h2 class="compare-title">With and without Skeet.cc</h2>
+    <p class="compare-sub">Drag the slider to see the difference.</p>
 
     <div class="compare-slider" id="compareSlider">
       <img src="assets/before.png" alt="without" class="compare-img before">
@@ -32,6 +69,7 @@
       </div>
       <div class="compare-handle" id="compareHandle">
         <div class="handle-line"></div>
+        <div class="handle-grip">⇔</div>
       </div>
     </div>
   </section>
